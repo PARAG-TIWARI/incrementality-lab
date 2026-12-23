@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.duckdb*
+data/*.gz
+data/*.parquet
+.cache/
+.ruff_cache/
+.pbi/
