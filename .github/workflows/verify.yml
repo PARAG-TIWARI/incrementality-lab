@@ -28,8 +28,14 @@ jobs:
       - run: python -m src.render
       - run: python -m src.powerbi
       - run: python -m unittest discover -v
-      - run: python -m playwright install --with-deps chromium
-      - run: python tests/browser.py
+      - name: Exercise the dashboard in the runner's Chrome
+        run: |
+          if command -v google-chrome > /dev/null; then
+            export CHROMIUM_PATH="$(command -v google-chrome)"
+          else
+            python -m playwright install chromium --only-shell
+          fi
+          python tests/browser.py
       - uses: actions/upload-artifact@v4
         with:
           name: incrementality-report
