@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Incrementality Lab · Parag Tiwari</title>
+<!-- __LICENSES__ -->
+<style>__CSS__</style></head>
+<body>
+<header><div class="wrap bar"><div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path fill="#a6bfff" d="M1 30V18h7v12zm11 0V10h7v20z"/><path fill="#ffb061" d="M23 30V2h8v28z"/></svg>Incrementality Lab</div>
+<nav aria-label="Analysis views"><button id="strategyBtn">Targeting</button><button id="economicsBtn">Economics</button><button id="designBtn">Next test</button><button id="auditBtn">Experiment audit</button></nav>
+<span class="by">Analysis by <b>Parag Tiwari</b></span></div></header>
+<main class="wrap">
+<div class="intro"><div><div class="kicker">ADVERTISING EXPERIMENT &nbsp; / &nbsp; CRITEO V2.1</div><h1 id="headline"></h1></div>
+<div class="tools"><button id="reset">Reset</button><button id="export"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2v11m-5-5 5 5 5-5M3 13v5h14v-5"/></svg>Export CSV</button></div></div>
+<div class="controls" id="controls">
+<label class="slider">Audience reach <output id="reachOut"></output><input type="range" min="5" max="100" step="5" value="20" id="reach"></label>
+<label>Outcome &amp; method<select id="metric"><option value="adjusted">Conversions · adjusted</option><option value="conversions">Conversions · raw</option><option value="visits">Visits · raw</option></select></label>
+<div class="basis"><strong>100,000</strong> eligible users<br><span id="audience"></span></div></div>
+<section id="strategy">
+<div class="pair">
+<article><div class="row"><h2 id="chartName">Incremental conversions</h2><span class="tiny">PER 100K ELIGIBLE</span></div>
+<div class="legend"><i></i>Response<i></i>Uplift<i></i>Random</div><div id="curve"></div>
+<p class="caption">Select a point to change reach. Shading shows the response model’s pointwise 95% interval.</p></article>
+<article class="readout"><div class="row"><h2 id="comparison"></h2><span class="tiny">95% INTERVAL</span></div>
+<div id="bars"></div><div class="insight" id="finding" aria-live="polite"></div></article>
+</div>
+<div class="definitions"><div><b>Response</b> ranks customers by predicted conversion if targeted.</div><div><b>Uplift</b> ranks by the predicted change caused by targeting.</div><div><b>Random</b> uses the overall effect at the same audience size.</div></div>
+</section>
+<section id="economics" hidden>
+<div class="pair"><article><h2>Contribution after targeting costs</h2><p>Illustrative USD per 100,000 eligible users. Adjust the assumptions below.</p>
+<div class="twins"><label>Margin per conversion <output id="marginOut"></output><input type="range" min="5" max="150" step="5" value="40" id="margin"></label>
+<label>Cost per 1,000 targeted <output id="costOut"></output><input type="range" min="10" max="250" step="10" value="100" id="cost"></label></div>
+<div id="money"></div><p class="caption">Estimated incremental conversions × margin, less cost for everyone selected. Fixed costs are excluded.</p></article>
+<article><h2>Budget sensitivity</h2><p>Response targeting · Estimated net contribution by reach and cost per 1,000.</p><div class="scroll" id="heat"></div><p class="caption">Choose a cell to apply its assumptions. Blue indicates positive contribution, orange indicates a loss.</p></article></div>
+<aside id="breakEven"></aside>
+</section>
+<section id="design" hidden>
+<div class="pair">
+<article><h2>Plan a head-to-head experiment</h2>
+<p>Randomize eligible users equally between two targeting policies. Each policy selects the same fraction within its own arm. Count conversions across every assigned user.</p>
+<div class="twins"><label>Baseline rate <output id="baselineOut"></output><input type="range" id="baseline" min="5" max="200" step="5" value="30"></label>
+<label>Minimum gain per 100k <output id="gainOut"></output><input type="range" id="gain" min="5" max="100" step="5" value="20"></label></div>
+<label>Eligible users per day <output id="volumeOut"></output><input type="range" id="volume" min="10000" max="500000" step="10000" value="100000"></label>
+<div id="size" aria-live="polite"></div><p class="caption">Two independent proportions · Two-sided 5% significance · 80% power · Fixed sample size</p></article>
+<article><h2>How small a gain can you detect?</h2><p>Required eligible users across both arms. Smaller gains need larger tests.</p><div id="power"></div></article>
+</div><aside>These planning inputs are hypothetical. Use a fresh baseline before launch, pre-register one primary comparison and wait for the full conversion window before reading results.</aside></section>
+<section id="audit" hidden>
+<div class="stats" id="stats"></div>
+<div class="pair"><article><h2>Were the groups comparable?</h2><p>Standardized differences in feature means across the two holdout arms. Smaller absolute values indicate closer balance.</p><div id="balance"></div></article>
+<article><h2>From assignment to outcome</h2><div class="scroll" id="auditTable"></div>
+<p>Only a fraction of users assigned to targeting saw an ad. Comparing exposed users with everyone else would select on events after assignment.</p>
+<h3>How to read these estimates</h3><p>Raw estimates compare assigned and control users at each reach. The adjusted estimate combines outcome models with estimated assignment probabilities. It cannot correct unknown sampling effects.</p>
+<p>All policy comparisons use the same held-out users. Paired intervals account for shared observations. Rankings were trained on conversions, including when evaluating visits.</p></article></div>
+</section>
+<footer><div><strong>Source</strong> &nbsp; <a href="https://huggingface.co/datasets/criteo/criteo-uplift">Criteo Uplift Prediction v2.1</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><br>Non-uniform sampling masks original campaign lift. Results apply to this benchmark only.</div>
+<div class="links"><a href="https://github.com/PARAG-TIWARI/incrementality-lab/blob/main/docs/methods.md">Methodology</a><a href="https://github.com/PARAG-TIWARI/incrementality-lab">GitHub</a></div></footer>
+</main><script>const data=__DATA__;
+__JS__</script></body></html>

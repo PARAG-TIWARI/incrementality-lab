@@ -1,0 +1,11 @@
+Selected reach (%) = SELECTEDVALUE(Policies[reach],20)
+
+Response lift = VAR r = [Selected reach (%)] RETURN CALCULATE(MAX(Policies[estimate]), Policies[policy]="response", Policies[reach]=r)
+
+Uplift model = VAR r = [Selected reach (%)] RETURN CALCULATE(MAX(Policies[estimate]), Policies[policy]="uplift", Policies[reach]=r)
+
+Random targeting = VAR r = [Selected reach (%)] RETURN CALCULATE(MAX(Policies[estimate]), Policies[policy]="random", Policies[reach]=r)
+
+Paired difference = [Response lift] - [Uplift model]
+
+Selected policy value = VAR r = [Selected reach (%)] RETURN CALCULATE(MAX(Policies[estimate]),Policies[reach]=r)

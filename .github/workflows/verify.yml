@@ -1,0 +1,39 @@
+name: Verify analysis
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      retrain:
+        description: Download the source and refit three models
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt playwright
+      - if: inputs.retrain
+        run: python -m src.train
+      - run: python -m src.evaluate
+      - run: python -m src.render
+      - run: python -m src.powerbi
+      - run: python -m unittest discover -v
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: incrementality-report
+          path: |
+            outputs/*.csv
+            docs/*.png
+            index.html

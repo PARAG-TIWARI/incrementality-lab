@@ -7,3 +7,4 @@ data/*.parquet
 .cache/
 .ruff_cache/
 .pbi/
+data/*.part
